@@ -1,5 +1,7 @@
 # Conformance test format
 
+This schema is experimental and makes no backward-compatibility guarantees.
+
 Each `TestCase` contains a `plan` and one `expectation`. Consumers must reject
 cases where either field is missing. Except for invalid-plan tests, the plan
 must be valid and have one root relation.

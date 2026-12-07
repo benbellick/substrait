@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
+//
+// Experimental: this schema is under active development and makes no
+// backward-compatibility guarantees.
 syntax = "proto3";
 
 package substrait.test;
