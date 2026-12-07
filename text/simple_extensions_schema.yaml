@@ -136,6 +136,10 @@ $defs:
       description:
         type: string
       value:
+        description: >-
+          A concrete or parameterized Substrait type parsed by grammar/SubstraitType.g4.
+          Derivation expressions (arithmetic, boolean operators, comparisons, function calls,
+          conditionals, and assignments) are valid only in output type derivations.
         $ref: "#/$defs/type"
       constant:
         type: boolean
@@ -148,7 +152,10 @@ $defs:
       description:
         type: string
       type:
-        description: Type arguments are Substrait type expressions parsed by grammar/SubstraitType.g4.
+        description: >-
+          A concrete or parameterized Substrait type parsed by grammar/SubstraitType.g4.
+          Derivation expressions (arithmetic, boolean operators, comparisons, function calls,
+          conditionals, and assignments) are valid only in output type derivations.
         type: string
   arguments: # an array of arguments
     type: array
