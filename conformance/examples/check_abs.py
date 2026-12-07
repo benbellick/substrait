@@ -41,10 +41,6 @@ def test_example_writes_plan_and_expectation(tmp_path, monkeypatch):
     assert function.arguments[0].value.literal.i8 == 25
     assert test.output_data.rows[0].fields[0].i8 == 25
     assert test.output_data.schema.struct.types[0] == function.output_type
-    assert (
-        test.output_data.row_comparison
-        == test_case_pb2.OutputData.ROW_COMPARISON_UNORDERED
-    )
 
 
 @pytest.mark.parametrize(

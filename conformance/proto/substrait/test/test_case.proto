@@ -42,24 +42,11 @@ message OutputData {
   // Required. Expected output field names, types, and nullability.
   substrait.NamedStruct schema = 1;
 
-  // Each row must conform to schema. An empty list expects zero result rows.
+  // Each row must conform to schema. Rows are compared as an unordered multiset
+  // that preserves duplicate counts. An empty list expects zero result rows.
   // Values are compared semantically, without coercion or numeric tolerance.
   // Nulls match nulls, NaNs match NaNs, and signed floating-point zeros match.
   repeated substrait.Expression.Literal.Struct rows = 2;
-
-  // Required. Specifies whether row order participates in comparison.
-  RowComparison row_comparison = 3;
-
-  enum RowComparison {
-    // Invalid in a test case. Producers must choose a comparison mode.
-    ROW_COMPARISON_UNSPECIFIED = 0;
-
-    // Compare rows as a multiset, preserving duplicate counts.
-    ROW_COMPARISON_UNORDERED = 1;
-
-    // Compare rows in sequence.
-    ROW_COMPARISON_ORDERED = 2;
-  }
 }
 
 // The consumer must reject the plan for violating the specification.

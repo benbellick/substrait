@@ -136,7 +136,6 @@ class ScalarTestConverter:
             output.schema.struct.nullability = type_pb2.Type.NULLABILITY_REQUIRED
             output.schema.struct.types.add().CopyFrom(function.output_type)
             output.rows.add().fields.add().CopyFrom(encoder.encode_literal(case.result))
-            output.row_comparison = test_case_pb2.OutputData.ROW_COMPARISON_UNORDERED
         else:
             raise ValueError(f"Unsupported result: {case.result}")
         return test

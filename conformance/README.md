@@ -19,13 +19,10 @@ resolve extension and type alias references in the input plan's scope.
 | `invalid_plan` | Reject the plan because it violates the Substrait specification. |
 | `evaluation_error` | Detect an evaluation error under the valid plan's requested semantics. |
 
-An `output_data` expectation must contain a schema and an explicit row comparison
-mode. Rows use Substrait struct literals and must conform to the schema. An empty
-row list expects zero results. It is distinct from a schema-only expectation.
-
-- `ROW_COMPARISON_UNORDERED` compares multisets. Duplicate counts must match.
-- `ROW_COMPARISON_ORDERED` compares row sequences. The plan must guarantee the
-  expected order, including any tie-breaking needed to make it deterministic.
+An `output_data` expectation must contain a schema. Rows use Substrait struct
+literals and must conform to the schema. Rows are compared as an unordered
+multiset, preserving duplicate counts. An empty row list expects zero results.
+It is distinct from a schema-only expectation.
 
 Values are compared semantically without type coercion or numeric tolerance.
 Nulls match nulls, NaNs match NaNs, and positive and negative floating-point zero
@@ -40,9 +37,10 @@ during planning or constant folding is allowed. Invalid plans and resource
 failures cannot satisfy an evaluation-error expectation. Neither error expectation
 requires a particular diagnostic message or error code.
 
-External datasets, approximate comparisons, and additional assertion kinds remain
-future work. The inline data representation is a starting point; support for
-larger external datasets remains an open design question.
+External datasets, ordered and partial-order row comparisons, approximate
+comparisons, and additional assertion kinds remain future work. The inline data
+representation is a starting point; support for larger external datasets remains
+an open design question.
 
 ## Local development
 
