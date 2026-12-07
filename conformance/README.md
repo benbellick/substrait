@@ -1,9 +1,5 @@
 # Conformance test format
 
-This directory defines an opt-in protobuf envelope for Substrait conformance
-tests. It imports the core protos from `proto/` without affecting the default
-core build or code generation.
-
 Each `TestCase` contains a `plan` and one `expectation`. Consumers must reject
 cases where either field is missing. Except for invalid-plan tests, the plan
 must be valid and have one root relation.
