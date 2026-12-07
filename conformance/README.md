@@ -49,8 +49,8 @@ This scans scalar `.test` files under `tests/cases/` and writes `.binpb`,
 and undefined results are skipped explicitly. Any conversion failure is recorded
 in the manifest and exits nonzero.
 
-Run the opt-in checks with:
+Run the checks with:
 
 ```sh
-pixi run -e dev python -m pytest conformance/check_scalar_tests.py
+pixi run test-conformance
 ```
