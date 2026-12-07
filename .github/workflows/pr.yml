@@ -54,6 +54,21 @@ jobs:
           cache: true
       - name: Compile protobuf
         run: pixi run generate-protobuf
+  conformance-proto:
+    name: Check Conformance Protobuf
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.84.1
+          cache: true
+      - name: Lint conformance protobuf
+        run: pixi run lint-conformance-protobuf
+      - name: Check conformance protobuf style
+        run: pixi run check-conformance-protobuf
+      - name: Compile conformance protobuf
+        run: pixi run generate-conformance-protobuf
   antlr:
     name: Check ANTLR Parsers
     runs-on: ubuntu-latest

@@ -30,11 +30,10 @@ allowed. External datasets and ordered row comparisons remain future work.
 Run these commands from the repository root:
 
 ```sh
-pixi run buf build --config conformance/buf.yaml --path conformance/proto/substrait/test
-pixi run buf lint --config conformance/buf.yaml --path conformance/proto/substrait/test
+pixi run lint-conformance-protobuf
+pixi run check-conformance-protobuf
 pixi run generate-protobuf
-pixi run buf generate --config conformance/buf.yaml --template conformance/buf.gen.yaml \
-  --path conformance/proto/substrait/test
+pixi run generate-conformance-protobuf
 ```
 
 Generated Python bindings are written under `gen/proto/python/` and ignored by
