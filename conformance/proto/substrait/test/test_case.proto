@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: Apache-2.0
+syntax = "proto3";
+
+package substrait.test;
+
+import "substrait/algebra.proto";
+import "substrait/plan.proto";
+import "substrait/type.proto";
+
+option csharp_namespace = "Substrait.Test.Protobuf";
+option java_multiple_files = true;
+option java_package = "io.substrait.test.proto";
+
+// A conformance test containing a plan and exactly one expected outcome.
+message TestCase {
+  // A human-readable identifier for the test.
+  string name = 1;
+
+  // Required. Except for invalid-plan tests, this must be a valid plan with
+  // exactly one root relation. Inputs can be embedded using virtual tables.
+  // Extension and type alias references in expectations use this plan's scope.
+  substrait.Plan plan = 2;
+
+  // Required. An absent expectation is an invalid test case.
+  oneof expectation {
+    // Check output field names, types, and nullability without executing rows.
+    substrait.NamedStruct output_schema = 3;
+
+    // Check both the output schema and the result rows.
+    OutputData output_data = 4;
+
+    // Reject the plan because it violates the Substrait specification.
+    InvalidPlan invalid_plan = 5;
+
+    // Fail to evaluate a valid plan under its requested semantics.
+    EvaluationError evaluation_error = 6;
+  }
+}
+
+// Expected results of successfully evaluating the plan.
+message OutputData {
+  // Required. Expected output field names, types, and nullability.
+  substrait.NamedStruct schema = 1;
+
+  // Each row must conform to schema. Rows are compared as an unordered multiset
+  // that preserves duplicate counts. An empty list expects zero result rows.
+  // Values are compared semantically, without coercion or numeric tolerance.
+  // Nulls match nulls, NaNs match NaNs, and signed floating-point zeros match.
+  repeated substrait.Expression.Literal.Struct rows = 2;
+}
+
+// The consumer must reject the plan for violating the specification.
+// Rejection solely because a feature is unsupported does not satisfy this
+// expectation. No particular diagnostic text or error code is required.
+message InvalidPlan {}
+
+// The plan is valid, but its evaluation must fail under the requested semantics.
+// Detecting the evaluation error early, such as during constant folding, also
+// satisfies this expectation. Unsupported features, invalid plans, and resource
+// failures do not. No particular diagnostic text or error code is required.
+message EvaluationError {}
