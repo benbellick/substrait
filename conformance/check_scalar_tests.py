@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Opt-in checks for scalar test conversion."""
+"""Checks for scalar test conversion."""
 
 import pytest
 from substrait import plan_pb2, type_pb2
