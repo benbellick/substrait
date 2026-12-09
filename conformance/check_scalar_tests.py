@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Checks for scalar test conversion."""
+"""Checks for scalar corpus generation."""
 
 import pytest
 from substrait import plan_pb2, type_pb2
 
+from conformance.generate_scalar_tests import generate
 from conformance.scalar_literals import LiteralEncoder
 from conformance.scalar_tests import ScalarTestConverter, skip_reason
 from tests.helpers import make_scalar_header, parse_string
@@ -160,3 +161,21 @@ def test_lambda_is_explicitly_skipped():
         "functions_list",
     )
     assert skip_reason(case) == "lambda/function argument"
+
+
+def test_manifest_accounts_for_every_case(tmp_path):
+    source = tmp_path / "sources"
+    source.mkdir()
+    (source / "abs.test").write_text(
+        make_scalar_header("v1.0", "extension:io.substrait:functions_arithmetic")
+        + "abs(25::i8) = 25::i8\n"
+        + "abs(-128::i8) [overflow:SILENT] = <!UNDEFINED>\n"
+        + "abs(25::i8) [unknown:ERROR] = 25::i8\n"
+    )
+    manifest = generate(source, tmp_path / "output", VERSION)
+    assert manifest["counts"] == {"generated": 1, "skipped": 1, "failed": 1}
+    success, skipped, failed = manifest["cases"]
+    assert success["case_index"] == 0
+    assert (tmp_path / "output" / success["binary"]).is_file()
+    assert skipped["reason"] == "undefined result"
+    assert "Unknown option" in failed["reason"]

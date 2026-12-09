@@ -35,3 +35,22 @@ pixi run generate-conformance-protobuf
 
 Generated Python bindings are written under `gen/proto/python/` and ignored by
 Git.
+
+## Generate the scalar corpus
+
+After generating bindings and ANTLR parsers (`pixi run generate-antlr`), run:
+
+```sh
+PYTHONPATH=gen/proto/python:. pixi run -e dev python -m conformance.generate_scalar_tests
+```
+
+This scans scalar `.test` files under `tests/cases/` and writes `.binpb`,
+`.json`, and `manifest.json` under `gen/conformance/scalars/`. Lambda arguments
+and undefined results are skipped explicitly. Any conversion failure is recorded
+in the manifest and exits nonzero.
+
+Run the checks with:
+
+```sh
+pixi run test-conformance
+```
