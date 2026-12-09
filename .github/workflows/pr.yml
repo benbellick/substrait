@@ -69,6 +69,8 @@ jobs:
         run: pixi run check-conformance-protobuf
       - name: Compile conformance protobuf
         run: pixi run generate-conformance-protobuf
+      - name: Run conformance tests
+        run: pixi run test-conformance
   antlr:
     name: Check ANTLR Parsers
     runs-on: ubuntu-latest

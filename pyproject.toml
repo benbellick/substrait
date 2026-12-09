@@ -91,6 +91,7 @@ format = { depends-on = ["ruff-format", "format-protobuf"], description = "Forma
 
 # testing
 test = { cmd = "pytest .", default-environment = "dev", depends-on = ["generate"], description = "Run tests including test_substrait_extension_coverage" }
+test-conformance = { cmd = "python -m pytest conformance/check_scalar_tests.py", default-environment = "dev", depends-on = ["generate", "generate-conformance-protobuf"], description = "Run conformance converter tests" }
 test-extension-coverage = { cmd = "pytest tests/coverage/test_extensions.py::test_substrait_extension_coverage", default-environment = "dev", depends-on = ["generate-antlr"], description = "Check extension test coverage against tests/coverage/baseline.json (used by the pre-commit hook)" }
 
 # docs
