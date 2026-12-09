@@ -19,12 +19,11 @@ message TestCase {
   // A human-readable identifier for the test.
   string name = 1;
 
-  // Required. Except for invalid-plan tests, this must be a valid plan with
-  // exactly one root relation. Inputs can be embedded using virtual tables.
-  // Extension and type alias references in expectations use this plan's scope.
+  // Required. Must contain a single root relation for valid-plan tests.
+  // Extension and type references in `expectation` resolve against this plan.
   substrait.Plan plan = 2;
 
-  // Required. An absent expectation is an invalid test case.
+  // Required.
   oneof expectation {
     // Check output field names, types, and nullability without executing rows.
     substrait.NamedStruct output_schema = 3;
@@ -52,13 +51,11 @@ message OutputData {
   repeated substrait.Expression.Literal.Struct rows = 2;
 }
 
-// The consumer must reject the plan for violating the specification.
-// Rejection solely because a feature is unsupported does not satisfy this
-// expectation. No particular diagnostic text or error code is required.
+// Reject the plan for violating the Substrait specification.
+// Rejecting a plan solely for an unsupported feature does not satisfy this.
 message InvalidPlan {}
 
-// The plan is valid, but its evaluation must fail under the requested semantics.
-// Detecting the evaluation error early, such as during constant folding, also
-// satisfies this expectation. Unsupported features, invalid plans, and resource
-// failures do not. No particular diagnostic text or error code is required.
+// Fail evaluation under the valid plan's requested semantics.
+// Early detection (for example, during constant folding) also satisfies this.
+// Unsupported features, invalid plans, and resource failures do not.
 message EvaluationError {}
