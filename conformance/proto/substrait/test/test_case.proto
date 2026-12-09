@@ -19,8 +19,8 @@ message TestCase {
   // A human-readable identifier for the test.
   string name = 1;
 
-  // Required. Must contain a single root relation for valid-plan tests.
-  // Extension and type references in `expectation` resolve against this plan.
+  // Required. Extension and type references in `expectation` resolve against
+  // this plan.
   substrait.Plan plan = 2;
 
   // Required.
